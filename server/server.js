@@ -43,10 +43,21 @@ if (process.env.FORCE_HTTPS === "true") {
   });
 }
 
+const allowedOrigins = (process.env.CLIENT_ORIGIN ||
+  "http://localhost:5173")
+  .split(",")
+  .map((o) => o.trim())
+  .filter(Boolean);
+
 // CORS
 app.use(
   cors({
-    origin: process.env.CLIENT_ORIGIN || "http://localhost:5173",
+    origin(origin, callback) {
+      if (!origin || allowedOrigins.includes(origin)) {
+        return callback(null, true);
+      }
+      return callback(new Error("Not allowed by CORS"));
+    },
     credentials: true,
   })
 );
@@ -54,10 +65,10 @@ app.use(
 // Static files for uploaded images (allow cross-origin <img> usage)
 app.use("/uploads", (req, res, next) => {
   res.setHeader("Cross-Origin-Resource-Policy", "cross-origin");
-  res.setHeader(
-    "Access-Control-Allow-Origin",
-    process.env.CLIENT_ORIGIN || "http://localhost:5173"
-  );
+  const origin = req.headers.origin;
+  if (!origin || allowedOrigins.includes(origin)) {
+    res.setHeader("Access-Control-Allow-Origin", origin || allowedOrigins[0]);
+  }
   next();
 });
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
