@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* tame Chrome autofill */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0px 1000px white inset !important;
+  -webkit-text-fill-color: #0f172a !important; /* slate-900 */
+  caret-color: #0f172a;
+}
+
+/* custom utilities */
+.btn {
+  @apply inline-flex items-center justify-center rounded-lg bg-brand-600 px-4 py-2 text-white font-medium shadow hover:bg-brand-700 transition;
+}
+.btn-outline {
+  @apply inline-flex items-center justify-center rounded-lg border border-slate-300 px-4 py-2 text-slate-700 hover:bg-slate-50 transition;
+}
+
+.btn-outline-light {
+  @apply inline-flex items-center justify-center rounded-lg border border-white px-4 py-2 text-white hover:bg-white hover:text-slate-900 transition;
+}
+.input {
+  @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 outline-none focus:ring-2 focus:ring-brand-400;
+}
+.textarea {
+  @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 outline-none focus:ring-2 focus:ring-brand-400;
+}
+.card {
+  @apply rounded-xl border border-slate-200 bg-white shadow-sm;
+}
+.badge {
+  @apply inline-flex items-center rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-700;
+}
+.grid-cards {
+  @apply grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4;
+}
+.nav-link {
+  @apply text-slate-200 hover:text-white transition;
+}
+
+/* Subtle app background gradient + dot pattern */
+.app-bg {
+  @apply min-h-screen bg-gradient-to-b from-white to-slate-50;
+  background-image: radial-gradient(rgba(2, 6, 23, 0.045) 1px, transparent 1px);
+  background-size: 18px 18px;
+  background-position: 0 0;
+}
+
+/* Image-overlay helpers */
+.hero-img {
+  @apply absolute inset-0 -z-10 h-full w-full object-cover opacity-40;
+}
+.section {
+  @apply py-12 sm:py-16;
+}
+.section-narrow {
+  @apply py-8 sm:py-10;
+}

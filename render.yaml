@@ -1,0 +1,45 @@
+services:
+  - type: web
+    name: rental-server
+    env: node
+    root: server
+    plan: free
+    region: oregon
+    buildCommand: npm install
+    startCommand: npm run start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: CLIENT_ORIGIN
+        fromService:
+          type: web
+          name: rental-client
+          property: host
+      - key: MONGO_URI
+        value: "<replace-with-production-mongodb-uri>"
+      - key: JWT_SECRET
+        value: "<set-a-long-random-secret>"
+      - key: DATA_ENCRYPTION_KEY
+        value: "<64-hex-char-key>"
+      - key: GMAIL_USER
+        value: "<gmail-address>"
+      - key: GMAIL_PASS
+        value: "<app-password>"
+      - key: FORCE_HTTPS
+        value: "true"
+      - key: LOG_LEVEL
+        value: info
+
+  - type: web
+    name: rental-client
+    env: static
+    root: client
+    plan: free
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_URL
+        fromService:
+          type: web
+          name: rental-server
+          property: url
