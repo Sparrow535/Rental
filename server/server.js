@@ -50,32 +50,19 @@ const allowedOrigins = (
   .map((o) => o.trim())
   .filter(Boolean);
 
-// CORS
-app.use((req, res, next) => {
-  const corsOptions = {
-    origin: false,
-    credentials: true,
-  };
-  if (!req.headers.origin || allowedOrigins.includes(req.headers.origin)) {
-    corsOptions.origin = req.headers.origin || allowedOrigins[0];
-  }
-  cors(corsOptions)(req, res, (err) => {
-    if (err) return next(err);
-    res.setHeader("Access-Control-Allow-Credentials", "true");
-    res.setHeader(
-      "Access-Control-Allow-Headers",
-      req.headers["access-control-request-headers"] || "Content-Type"
-    );
-    res.setHeader(
-      "Access-Control-Allow-Methods",
-      req.headers["access-control-request-method"] || "GET,POST,PUT,DELETE"
-    );
-    if (req.method === "OPTIONS") {
-      return res.sendStatus(204);
+const corsOptions = {
+  origin(origin, callback) {
+    if (!origin) return callback(null, allowedOrigins[0]);
+    if (allowedOrigins.includes(origin)) {
+      return callback(null, origin);
     }
-    next();
-  });
-});
+    return callback(new Error("Not allowed by CORS"));
+  },
+  credentials: true,
+};
+
+app.use(cors(corsOptions));
+app.options("*", cors(corsOptions));
 
 // Static files for uploaded images (allow cross-origin <img> usage)
 app.use("/uploads", (req, res, next) => {
