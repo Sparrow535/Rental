@@ -120,6 +120,12 @@ router.post(
       if (existing) {
         return res.status(400).json({ message: "Email already registered" });
       }
+      if (!process.env.GMAIL_USER || !process.env.GMAIL_PASS) {
+        logger.error("GMAIL credentials not configured");
+        return res
+          .status(500)
+          .json({ message: "Email service not configured. Please contact support." });
+      }
       const otp = Math.floor(100000 + Math.random() * 900000).toString();
       const codeHash = await bcrypt.hash(otp, 10);
       await OtpToken.findOneAndUpdate(
@@ -135,6 +141,7 @@ router.post(
       logger.info(`OTP issued for ${email}`);
       res.json({ message: "OTP sent" });
     } catch (e) {
+      logger.error(e);
       next(e);
     }
   }
