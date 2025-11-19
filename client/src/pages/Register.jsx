@@ -116,8 +116,7 @@ export default function Register() {
     lower: /[a-z]/.test(form.password),
     number: /\d/.test(form.password),
   };
-  const canSendOtp =
-    emailPattern.test(form.email.trim()) && !sendingOtp;
+  const canSendOtp = emailPattern.test(form.email.trim()) && !sendingOtp;
 
   async function requestOtp() {
     setErr("");
@@ -167,9 +166,7 @@ export default function Register() {
     } catch (e) {
       const apiErr = e?.response?.data;
       const message =
-        apiErr?.message ||
-        apiErr?.errors?.[0]?.msg ||
-        "Register failed";
+        apiErr?.message || apiErr?.errors?.[0]?.msg || "Register failed";
       setErr(message);
     }
   }
@@ -293,7 +290,6 @@ export default function Register() {
               autoComplete="one-time-code"
               inputMode="numeric"
               maxLength={6}
-              pattern="\\d{6}"
             />
             <button
               type="button"
