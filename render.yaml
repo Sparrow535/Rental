@@ -16,15 +16,15 @@ services:
           name: rental-client
           property: host
       - key: MONGO_URI
-        value: "<replace-with-production-mongodb-uri>"
+        value: "mongodb+srv://sparrow_rental:tQQPgKfVNRZI1BHH@cluster0.pms4ucz.mongodb.net/"
       - key: JWT_SECRET
-        value: "<set-a-long-random-secret>"
+        value: "asfklHKJShasdhfhOI7fnkshf"
       - key: DATA_ENCRYPTION_KEY
-        value: "<64-hex-char-key>"
+        value: "0000000000000000000000000000000000000000000000000000000000000000"
       - key: GMAIL_USER
-        value: "<gmail-address>"
+        value: "12230038.gcit@rub.edu.bt"
       - key: GMAIL_PASS
-        value: "<app-password>"
+        value: "lokn eweg ymez gyor"
       - key: FORCE_HTTPS
         value: "true"
       - key: LOG_LEVEL
